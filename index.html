@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#f6f0e6;
+      --bg2:#efe2cf;
+      --card: rgba(255,255,255,.74);
+      --border: rgba(80,60,30,.14);
+      --text: rgba(35,25,15,.92);
+      --muted: rgba(35,25,15,.60);
+      --pink:#ff4fa3;
+      --pink2:#ff8cc8;
+      --shadow: 0 20px 60px rgba(40,25,10,.18);
+      --shadow2: 0 12px 30px rgba(40,25,10,.12);
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      min-height:100svh;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Thai", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 20% 10%, rgba(255,92,168,.10), transparent 55%),
+        radial-gradient(820px 520px at 80% 20%, rgba(255,140,200,.09), transparent 55%),
+        radial-gradient(900px 650px at 50% 95%, rgba(120,90,40,.10), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+      -webkit-text-size-adjust:100%;
+    }
+
+    .center{
+      min-height:100svh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 24px 14px;
+    }
+
+    .card{
+      width:min(880px, 94vw);
+      max-width:94vw;
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: clamp(22px,4vw,34px) clamp(16px,4vw,22px) 26px;
+      text-align:center;
+      position:relative;
+      backdrop-filter: blur(10px);
+    }
+
+    .topHeart{
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 10px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,79,163,.32), rgba(255,140,200,.26));
+      border: 1px solid rgba(255,79,163,.22);
+      box-shadow: var(--shadow2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 22px;
+    }
+
+    .dear{
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: rgba(35,25,15,.70);
+      font-weight: 700;
+    }
+
+    .q{
+      margin:0;
+      font-family: "Pacifico", cursive;
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: 1.1;
+      color: var(--pink);
+    }
+
+    .row{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 22px;
+    }
+
+    button{
+      border: 1px solid rgba(80,60,30,.18);
+      background: rgba(255,255,255,.90);
+      padding: 12px 20px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight: 900;
+      font-size: 14px;
+      min-width: 120px;
+      box-shadow: var(--shadow2);
+      transition:.15s;
+    }
+
+    button:active{ transform: scale(.97); }
+
+    .yes{
+      border-color: rgba(255,79,163,.35);
+      background: linear-gradient(135deg, rgba(255,79,163,.30), rgba(255,140,200,.25)), rgba(255,255,255,.92);
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: rgba(35,25,15,.82);
+      color:#fff;
+      padding: 10px 12px;
+      border-radius: 14px;
+      opacity: 0;
+      transition:.2s;
+      font-size: 13px;
+      max-width: 92vw;
+    }
+
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    @media (max-width:420px){
+      button{ min-width: 44vw; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="center">
+    <div class="card" id="card">
+      <div class="topHeart">💖</div>
+      <div class="dear">Dear Nang</div>
+      <h1 class="q">Will you be my Valentine?</h1>
+      <br>
+      <div class="row">
+        <button class="yes" id="yesBtn">YES! 💗</button>
+        <button id="noBtn">nope</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    const noLines = ["ห้ะ 🥺","🌷","💗","🌹"];
+    let noIdx = 0;
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'),1500);
+    }
+
+    yesBtn.onclick = () => window.location.href='flower.html';
+    noBtn.onclick = () => {
+      showToast(noLines[noIdx % noLines.length]);
+      noIdx++;
+    };
+  </script>
+</body>
+</html>
